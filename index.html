@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Emma - Invitación Mágica</title>
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,400;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Fondo Marino Realista Animado */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #071330, #0c2461, #0a3d62, #006266, #071330);
+            background-size: 400% 400%;
+            animation: movimientoMar 16s ease infinite;
+            color: #f0fdfa;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes movimientoMar {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Contenedor de la tarjeta elegante */
+        .tarjeta {
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Títulos en cursiva elegante */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #00ffffff; /* Cian brillante */
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.6), 2px 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .subtitulo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #ffeaa7; /* Dorado pastel brillante */
+            text-shadow: 1px 2px 8px rgba(0,0,0,0.4);
+            margin-bottom: 35px;
+        }
+
+        /* Contenedor del reloj TickCounter */
+        .contenedor-reloj {
+            margin: 0 auto 45px auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 255, 255, 0.15);
+        }
+
+        /* Datos reales de la fiesta */
+        .datos-fiesta {
+            background: rgba(7, 19, 48, 0.85);
+            padding: 35px 30px;
+            border-radius: 30px;
+            border: 2px solid #ff007f; /* Fucsia Neón */
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.4), inset 0 0 15px rgba(255, 0, 127, 0.2);
+            margin-top: 40px;
+        }
+
+        .datos-fiesta p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #ffffff;
+        }
+
+        .datos-fiesta strong {
+            font-family: 'Montserrat', sans-serif;
+            font-style: normal;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #00ffcc; /* Verde agua brillante */
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .no-faltes {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem !important;
+            color: #fffa65 !important; /* Amarillo brillante */
+            margin-top: 30px !important;
+            text-shadow: 0 0 15px rgba(255, 250, 101, 0.6);
+            animation: latido 2s infinite alternate;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04); }
+        }
+
+        /* Ilustraciones Brillantes */
+        .ilustracion {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.4));
+        }
+
+        /* Tortuga Brillante */
+        .tortuga {
+            top: 150px;
+            width: 120px;
+            animation: nadarDerecha 22s linear infinite;
+        }
+
+        /* Sirena Mágica Fucsia/Cian */
+        .sirena {
+            top: 520px;
+            width: 150px;
+            animation: nadarIzquierda 18s linear infinite;
+        }
+
+        @keyframes nadarDerecha {
+            0% { left: -140px; transform: scaleX(1) rotate(4deg); }
+            50% { transform: scaleX(1) rotate(-4deg); }
+            100% { left: 112%; transform: scaleX(1) rotate(4deg); }
+        }
+
+        @keyframes nadarIzquierda {
+            0% { right: -160px; transform: scaleX(1) rotate(-3deg); }
+            50% { transform: scaleX(1) rotate(3deg); }
+            100% { right: 112%; transform: scaleX(1) rotate(-3deg); }
+        }
+
+        /* Burbujas mágicas brillantes */
+        .burbuja {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(0,255,255,0.1) 70%);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            border-radius: 50%;
+            bottom: -50px;
+            box-shadow: 0 0 8px rgba(0,255,255,0.3);
+            animation: flotarBurbuja 12s infinite ease-in;
+        }
+
+        @keyframes flotarBurbuja {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-1000px) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta">
+        <h1>Cumpleaños de Emma</h1>
+        <p class="subtitulo">Te invito a sumergirte en una tarde mágica</p>
+
+        <!-- TU RELOJ REAL DE TICKCOUNTER INTEGRADO -->
+        <div class="contenedor-reloj">
+            <script>(function(d, s, id) { var js, pjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//www.tickcounter.com/static/js/loader.js"; pjs.parentNode.insertBefore(js, pjs); }(document, "script", "tickcounter-sdk"));</script>
+            <a data-type="countdown" data-id="10768443" class="tickcounter" style="display:block; left:0; width:100%; height:0; position:relative; padding-bottom:25%; margin:0 auto;" title="Cumpleaños de Emma!" href="//www.tickcounter.com/">Cumpleaños de Emma!</a>
+        </div>
+
+        <!-- INFORMACIÓN REAL -->
+        <div class="datos-fiesta">
+            <p><strong>¿Cuándo?</strong>Sábado, 26 de Septiembre</p>
+            
+            <p><strong>¿A qué hora?</strong>13:00 a 16:00 hs</p>
+            
+            <p><strong>¿Dónde?</strong>El Tala 266</p>
+            
+            <p class="no-faltes">¡No faltes!</p>
+        </div>
+    </div>
+
+    <!-- ILUSTRACIONES VECTORIALES BRILLANTES -->
+    <!-- Tortuga Dorada y Verde Agua Resaltante -->
+    <svg class="ilustracion tortuga" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 40,20 Q 55,5 70,20 Q 85,25 80,45 Q 70,65 45,60 Q 25,55 25,40 Q 25,25 40,20 Z" fill="#00b894" stroke="#00ffcc" stroke-width="2"/>
+        <path d="M 75,25 Q 90,20 92,32 Q 85,42 75,35" fill="#ffeaa7" stroke="#fff" stroke-width="1.5"/>
+        <path d="M 30,52 Q 18,65 24,70 Q 35,68 35,55" fill="#ffeaa7"/>
+        <path d="M 65,56 Q 72,72 80,68 Q 82,58 72,50" fill="#ffeaa7"/>
+        <circle cx="45" cy="35" r="6" fill="#ffeaa7" opacity="0.3"/>
+        <circle cx="58" cy="45" r="8" fill="#ffeaa7" opacity="0.3"/>
+    </svg>
+
+    <!-- Sirena Neón Fucsia Brillante -->
+    <svg class="ilustracion sirena" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 15,30 Q 22,12 35,16 Q 42,22 40,32 Q 52,38 70,30 Q 90,20 102,38 Q 112,42 108,52 Q 92,45 80,55 Q 58,68 45,46 Z" fill="#ff007f" opacity="0.35"/>
+        <path d="M 45,46 Q 60,58 80,55 Q 95,50 108,52 Q 118,44 114,35 Q 102,28 85,34 Q 65,42 45,46 Z" fill="none" stroke="#ff007f" stroke-width="2.5"/>
+        <path d="M 108,52 L 125,48 Q 128,60 118,64 Z" fill="#00ffcc" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="28" cy="22" r="5" fill="#fffa65"/>
+    </svg>
+
+    <!-- Burbujas mágicas -->
+    <div class="burbuja" style="width: 25px; height: 25px; left: 10%; animation-duration: 8s;"></div>
+    <div class="burbuja" style="width: 40px; height: 40px; left: 25%; animation-duration: 14s; animation-delay: 2s;"></div>
+    <div class="burbuja" style="width: 18px; height: 18px; left: 55%; animation-duration: 10s; animation-delay: 1s;"></div>
+    <div class="burbuja" style="width: 30px; height: 30px; left: 80%; animation-duration: 12s; animation-delay: 4s;"></div>
+
+</body>
+</html>
